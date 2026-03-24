@@ -1,0 +1,583 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Free Solitaire Games Online - Play Solitaire, FreeCell, Spider & More</title>
+    <meta name="description" content="Play free solitaire games online! Enjoy classic Klondike, Spider Solitaire, FreeCell, Mahjong and more card games. No download, no registration required.">
+    <meta name="keywords" content="free solitaire, solitaire online, free solitaire games, spider solitaire, freecell, mahjong solitaire, card games online, play solitaire free">
+    <link rel="canonical" href="https://example.com/">
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700;800;900&family=Source+Sans+3:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --emerald: #1B5E20;
+            --emerald-light: #2E7D32;
+            --emerald-dark: #0D3B12;
+            --felt: #1A6B2A;
+            --gold: #D4A843;
+            --gold-light: #E8C76A;
+            --cream: #FAF7F0;
+            --cream-dark: #EDE8DB;
+            --card-white: #FFFFFF;
+            --text-dark: #1A1A1A;
+            --text-mid: #555555;
+            --text-light: #888888;
+            --red-suit: #C62828;
+            --shadow: rgba(0,0,0,0.15);
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+
+        body {
+            font-family: 'Source Sans 3', sans-serif;
+            background: var(--cream);
+            color: var(--text-dark);
+            line-height: 1.6;
+        }
+
+        /* Header */
+        header {
+            background: linear-gradient(135deg, var(--emerald-dark) 0%, var(--emerald) 50%, var(--emerald-light) 100%);
+            padding: 0;
+            border-bottom: 4px solid var(--gold);
+            position: relative;
+            overflow: hidden;
+        }
+
+        header::before {
+            content: '';
+            position: absolute;
+            top: 0; left: 0; right: 0; bottom: 0;
+            background: repeating-linear-gradient(
+                45deg,
+                transparent,
+                transparent 20px,
+                rgba(255,255,255,0.02) 20px,
+                rgba(255,255,255,0.02) 40px
+            );
+        }
+
+        .header-inner {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 20px 24px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            position: relative;
+            z-index: 1;
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            text-decoration: none;
+        }
+
+        .logo-icon {
+            width: 48px;
+            height: 48px;
+            background: var(--card-white);
+            border-radius: 8px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 24px;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.2);
+            color: var(--red-suit);
+            font-weight: 800;
+        }
+
+        .logo-text {
+            font-family: 'Playfair Display', serif;
+            font-size: 28px;
+            font-weight: 800;
+            color: var(--card-white);
+            letter-spacing: 0.5px;
+        }
+
+        .logo-text span { color: var(--gold); }
+
+        nav { display: flex; gap: 24px; }
+        nav a {
+            color: rgba(255,255,255,0.8);
+            text-decoration: none;
+            font-size: 15px;
+            font-weight: 500;
+            transition: color 0.3s;
+        }
+        nav a:hover { color: var(--gold); }
+
+        /* Hero */
+        .hero {
+            background: linear-gradient(180deg, var(--emerald-dark) 0%, var(--emerald) 100%);
+            padding: 60px 24px 80px;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .hero::after {
+            content: '♠ ♥ ♦ ♣';
+            position: absolute;
+            bottom: 15px;
+            left: 50%;
+            transform: translateX(-50%);
+            font-size: 20px;
+            letter-spacing: 16px;
+            color: rgba(255,255,255,0.15);
+        }
+
+        .hero h1 {
+            font-family: 'Playfair Display', serif;
+            font-size: 48px;
+            font-weight: 900;
+            color: var(--card-white);
+            margin-bottom: 16px;
+            letter-spacing: -0.5px;
+        }
+
+        .hero h1 span { color: var(--gold); }
+
+        .hero p {
+            font-size: 19px;
+            color: rgba(255,255,255,0.75);
+            max-width: 600px;
+            margin: 0 auto;
+            font-weight: 300;
+        }
+
+        /* Games Grid */
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 24px;
+        }
+
+        .games-section {
+            padding: 60px 0;
+        }
+
+        .section-header {
+            text-align: center;
+            margin-bottom: 40px;
+        }
+
+        .section-header h2 {
+            font-family: 'Playfair Display', serif;
+            font-size: 34px;
+            font-weight: 800;
+            color: var(--emerald-dark);
+            margin-bottom: 8px;
+        }
+
+        .section-header p {
+            font-size: 17px;
+            color: var(--text-mid);
+            font-weight: 300;
+        }
+
+        .games-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+            gap: 28px;
+        }
+
+        .game-card {
+            background: var(--card-white);
+            border-radius: 16px;
+            overflow: hidden;
+            box-shadow: 0 4px 20px var(--shadow);
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+            text-decoration: none;
+            color: inherit;
+            display: block;
+        }
+
+        .game-card:hover {
+            transform: translateY(-6px);
+            box-shadow: 0 12px 40px rgba(0,0,0,0.18);
+        }
+
+        .game-card-img {
+            height: 200px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .game-card-img.freecell {
+            background: linear-gradient(135deg, #1565C0 0%, #0D47A1 100%);
+        }
+
+        .game-card-img.spider {
+            background: linear-gradient(135deg, #4A148C 0%, #311B92 100%);
+        }
+
+        .game-card-img.mahjong {
+            background: linear-gradient(135deg, #BF360C 0%, #D84315 100%);
+        }
+
+        .game-card-icon {
+            font-size: 72px;
+            opacity: 0.9;
+        }
+
+        .play-badge {
+            position: absolute;
+            bottom: 12px;
+            right: 12px;
+            background: var(--gold);
+            color: var(--text-dark);
+            font-size: 13px;
+            font-weight: 700;
+            padding: 6px 14px;
+            border-radius: 20px;
+            letter-spacing: 0.5px;
+            text-transform: uppercase;
+        }
+
+        .game-card-body {
+            padding: 20px 24px 24px;
+        }
+
+        .game-card-body h3 {
+            font-family: 'Playfair Display', serif;
+            font-size: 22px;
+            font-weight: 700;
+            margin-bottom: 8px;
+            color: var(--text-dark);
+        }
+
+        .game-card-body p {
+            font-size: 15px;
+            color: var(--text-mid);
+            line-height: 1.5;
+        }
+
+        .game-tags {
+            margin-top: 14px;
+            display: flex;
+            gap: 8px;
+            flex-wrap: wrap;
+        }
+
+        .tag {
+            background: var(--cream);
+            color: var(--emerald);
+            font-size: 12px;
+            font-weight: 600;
+            padding: 4px 10px;
+            border-radius: 12px;
+        }
+
+        /* About Section */
+        .about-section {
+            background: var(--card-white);
+            border-top: 1px solid var(--cream-dark);
+            border-bottom: 1px solid var(--cream-dark);
+            padding: 60px 0;
+        }
+
+        .about-content {
+            max-width: 800px;
+            margin: 0 auto;
+        }
+
+        .about-content h2 {
+            font-family: 'Playfair Display', serif;
+            font-size: 30px;
+            font-weight: 800;
+            color: var(--emerald-dark);
+            margin-bottom: 16px;
+        }
+
+        .about-content p {
+            font-size: 16px;
+            color: var(--text-mid);
+            margin-bottom: 14px;
+        }
+
+        /* Features */
+        .features-section {
+            padding: 60px 0;
+        }
+
+        .features-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 24px;
+            margin-top: 32px;
+        }
+
+        .feature-item {
+            text-align: center;
+            padding: 32px 20px;
+            background: var(--card-white);
+            border-radius: 14px;
+            box-shadow: 0 2px 12px rgba(0,0,0,0.06);
+        }
+
+        .feature-icon {
+            font-size: 36px;
+            margin-bottom: 14px;
+        }
+
+        .feature-item h3 {
+            font-size: 18px;
+            font-weight: 700;
+            color: var(--text-dark);
+            margin-bottom: 8px;
+        }
+
+        .feature-item p {
+            font-size: 14px;
+            color: var(--text-light);
+        }
+
+        /* FAQ */
+        .faq-section {
+            background: var(--card-white);
+            border-top: 1px solid var(--cream-dark);
+            padding: 60px 0;
+        }
+
+        .faq-list {
+            max-width: 760px;
+            margin: 30px auto 0;
+        }
+
+        .faq-item {
+            border-bottom: 1px solid var(--cream-dark);
+        }
+
+        .faq-q {
+            padding: 18px 0;
+            cursor: pointer;
+            font-weight: 600;
+            font-size: 16px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            color: var(--text-dark);
+            transition: color 0.2s;
+        }
+
+        .faq-q:hover { color: var(--emerald); }
+
+        .faq-q::after {
+            content: '+';
+            font-size: 22px;
+            color: var(--gold);
+            font-weight: 300;
+            transition: transform 0.3s;
+        }
+
+        .faq-item.active .faq-q::after { transform: rotate(45deg); }
+
+        .faq-a {
+            max-height: 0;
+            overflow: hidden;
+            transition: max-height 0.3s ease;
+        }
+
+        .faq-a p {
+            padding-bottom: 18px;
+            font-size: 15px;
+            color: var(--text-mid);
+        }
+
+        .faq-item.active .faq-a { max-height: 200px; }
+
+        /* Footer */
+        footer {
+            background: var(--emerald-dark);
+            padding: 36px 24px;
+            text-align: center;
+            border-top: 3px solid var(--gold);
+        }
+
+        footer p {
+            color: rgba(255,255,255,0.5);
+            font-size: 13px;
+        }
+
+        footer a { color: var(--gold); text-decoration: none; }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .hero h1 { font-size: 32px; }
+            .hero p { font-size: 16px; }
+            .header-inner { flex-direction: column; gap: 12px; }
+            nav { gap: 16px; }
+            .logo-text { font-size: 24px; }
+            .games-grid { grid-template-columns: 1fr; }
+            .section-header h2 { font-size: 28px; }
+        }
+    </style>
+</head>
+<body>
+
+<header>
+    <div class="header-inner">
+        <a href="/" class="logo">
+            <div class="logo-icon">A♥</div>
+            <div class="logo-text">Solitaire <span>Arena</span></div>
+        </a>
+        <nav>
+            <a href="/">Home</a>
+            <a href="freecell.html">FreeCell</a>
+            <a href="spider-solitaire.html">Spider</a>
+            <a href="mahjong-solitaire.html">Mahjong</a>
+        </nav>
+    </div>
+</header>
+
+<section class="hero">
+    <h1>Play Free <span>Solitaire</span> Games Online</h1>
+    <p>Classic card games right in your browser. No download, no signup, just pure card game fun.</p>
+</section>
+
+<div class="container">
+    <section class="games-section">
+        <div class="section-header">
+            <h2>Choose Your Game</h2>
+            <p>Pick from our collection of classic solitaire and card games</p>
+        </div>
+        <div class="games-grid">
+
+            <a href="freecell.html" class="game-card">
+                <div class="game-card-img freecell">
+                    <div class="game-card-icon">♠</div>
+                    <div class="play-badge">Play Free</div>
+                </div>
+                <div class="game-card-body">
+                    <h3>FreeCell</h3>
+                    <p>The classic strategic card game. Move all cards to the foundation piles using four free cells as temporary storage.</p>
+                    <div class="game-tags">
+                        <span class="tag">Strategy</span>
+                        <span class="tag">Classic</span>
+                        <span class="tag">Single Player</span>
+                    </div>
+                </div>
+            </a>
+
+            <a href="spider-solitaire.html" class="game-card">
+                <div class="game-card-img spider">
+                    <div class="game-card-icon">♣</div>
+                    <div class="play-badge">Play Free</div>
+                </div>
+                <div class="game-card-body">
+                    <h3>Spider Solitaire</h3>
+                    <p>Build sequences of cards in descending order from King to Ace. One of the most popular solitaire variations worldwide.</p>
+                    <div class="game-tags">
+                        <span class="tag">Patience</span>
+                        <span class="tag">Popular</span>
+                        <span class="tag">Challenging</span>
+                    </div>
+                </div>
+            </a>
+
+            <a href="mahjong-solitaire.html" class="game-card">
+                <div class="game-card-img mahjong">
+                    <div class="game-card-icon">♦</div>
+                    <div class="play-badge">Play Free</div>
+                </div>
+                <div class="game-card-body">
+                    <h3>Diamond Solitaire Mahjong</h3>
+                    <p>Match pairs of tiles to clear the board in this beautiful diamond-themed mahjong solitaire puzzle game.</p>
+                    <div class="game-tags">
+                        <span class="tag">Mahjong</span>
+                        <span class="tag">Puzzle</span>
+                        <span class="tag">Relaxing</span>
+                    </div>
+                </div>
+            </a>
+
+        </div>
+    </section>
+</div>
+
+<section class="about-section">
+    <div class="container">
+        <div class="about-content">
+            <h2>What Is Solitaire?</h2>
+            <p>Solitaire is one of the world's most beloved card games, played by millions of people every day. Originally popularized through Windows computers in the 1990s, solitaire has evolved into a timeless classic that players enjoy across all devices and platforms.</p>
+            <p>At Solitaire Arena, we bring you a curated collection of the best solitaire and card games, all playable for free directly in your web browser. Whether you prefer the strategic challenge of FreeCell, the patience-testing Spider Solitaire, or the tile-matching fun of Mahjong Solitaire, we have something for every card game enthusiast.</p>
+            <p>All our games are completely free to play. No downloads, no registration, no hidden fees. Just open your browser and start playing instantly on any device — desktop, tablet, or mobile.</p>
+        </div>
+    </div>
+</section>
+
+<div class="container">
+    <section class="features-section">
+        <div class="section-header">
+            <h2>Why Play at Solitaire Arena?</h2>
+        </div>
+        <div class="features-grid">
+            <div class="feature-item">
+                <div class="feature-icon">🃏</div>
+                <h3>100% Free to Play</h3>
+                <p>All games are completely free. No hidden costs, no premium tiers, no pay-to-win.</p>
+            </div>
+            <div class="feature-item">
+                <div class="feature-icon">🌐</div>
+                <h3>Play in Your Browser</h3>
+                <p>No downloads or installations. Works on Chrome, Firefox, Safari, Edge and more.</p>
+            </div>
+            <div class="feature-item">
+                <div class="feature-icon">📱</div>
+                <h3>Mobile Friendly</h3>
+                <p>Responsive design works perfectly on phones, tablets, and desktop computers.</p>
+            </div>
+            <div class="feature-item">
+                <div class="feature-icon">⚡</div>
+                <h3>Instant Play</h3>
+                <p>No registration or sign-up required. Click a game and start playing immediately.</p>
+            </div>
+        </div>
+    </section>
+</div>
+
+<section class="faq-section">
+    <div class="container">
+        <div class="section-header">
+            <h2>Frequently Asked Questions</h2>
+        </div>
+        <div class="faq-list">
+            <div class="faq-item">
+                <div class="faq-q" onclick="this.parentElement.classList.toggle('active')">Are these solitaire games really free?</div>
+                <div class="faq-a"><p>Yes, every game on Solitaire Arena is 100% free to play. We never charge for access to any of our games. No registration or credit card is needed.</p></div>
+            </div>
+            <div class="faq-item">
+                <div class="faq-q" onclick="this.parentElement.classList.toggle('active')">Do I need to download anything?</div>
+                <div class="faq-a"><p>No. All games run directly in your web browser using HTML5 technology. Simply click on any game and start playing instantly. No plugins or downloads required.</p></div>
+            </div>
+            <div class="faq-item">
+                <div class="faq-q" onclick="this.parentElement.classList.toggle('active')">Can I play on my phone or tablet?</div>
+                <div class="faq-a"><p>Yes. Our website and all games are optimized for mobile devices. You can play on any smartphone or tablet with a modern web browser.</p></div>
+            </div>
+            <div class="faq-item">
+                <div class="faq-q" onclick="this.parentElement.classList.toggle('active')">What is the difference between Solitaire and FreeCell?</div>
+                <div class="faq-a"><p>Classic Solitaire (Klondike) deals cards face-down and uses a draw pile. FreeCell deals all cards face-up and gives you four free cells for temporary storage, making it more strategic since you can see all cards from the start.</p></div>
+            </div>
+            <div class="faq-item">
+                <div class="faq-q" onclick="this.parentElement.classList.toggle('active')">What is Spider Solitaire?</div>
+                <div class="faq-a"><p>Spider Solitaire uses two decks of cards and the goal is to build sequences from King to Ace within the tableau. It comes in different difficulty levels based on how many suits are used.</p></div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<footer>
+    <div class="container">
+        <p>&copy; 2026 Solitaire Arena. All game content belongs to their respective owners.</p>
+        <p style="margin-top: 8px;"><a href="#">Privacy Policy</a> · <a href="#">Terms of Service</a> · <a href="#">Contact</a></p>
+    </div>
+</footer>
+
+</body>
+</html>
